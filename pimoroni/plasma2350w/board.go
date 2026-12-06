@@ -13,11 +13,11 @@
 package plasma2350w
 
 import (
-	"pkg.si-go.dev/chip/arm/cortexm"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/i2c"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/pin"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/pio/halfduplex"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/uart"
+	"cache"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/i2c"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/pin"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/pio/halfduplex"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/uart"
 	"pkg.si-go.dev/drivers/cypress/cyw4343w/wifi"
 )
 
@@ -78,10 +78,10 @@ type (
 	WiFiBus = *wifi.SPIBus[*halfduplex.Bus]
 
 	// WiFi is the CYW4343W driver for the radio; create it with NewWiFi.
-	WiFi = wifi.Cyw4343w[WiFiBus, cortexm.DCache]
+	WiFi = wifi.Cyw4343w[WiFiBus, cache.NoCache]
 
 	// WiFiConfig configures WiFi.
-	WiFiConfig = wifi.Config[WiFiBus, cortexm.DCache]
+	WiFiConfig = wifi.Config[WiFiBus, cache.NoCache]
 )
 
 var (
@@ -94,5 +94,5 @@ var (
 
 // NewWiFi returns a driver for the radio; Configure it with a WiFiConfig.
 func NewWiFi() *WiFi {
-	return wifi.New[WiFiBus, cortexm.DCache]()
+	return wifi.New[WiFiBus, cache.NoCache]()
 }

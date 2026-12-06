@@ -16,7 +16,7 @@
 package picow
 
 import (
-	"pkg.si-go.dev/chip/arm/cortexm"
+	"cache"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/hal/i2c"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/hal/pio/halfduplex"
@@ -92,10 +92,10 @@ type (
 	WiFiBus = *wifi.SPIBus[*halfduplex.Bus]
 
 	// WiFi is the CYW4343W driver for the radio; create it with NewWiFi.
-	WiFi = wifi.Cyw4343w[WiFiBus, cortexm.DCache]
+	WiFi = wifi.Cyw4343w[WiFiBus, cache.NoCache]
 
 	// WiFiConfig configures WiFi.
-	WiFiConfig = wifi.Config[WiFiBus, cortexm.DCache]
+	WiFiConfig = wifi.Config[WiFiBus, cache.NoCache]
 )
 
 var (
@@ -108,5 +108,5 @@ var (
 
 // NewWiFi returns a driver for the radio; Configure it with a WiFiConfig.
 func NewWiFi() *WiFi {
-	return wifi.New[WiFiBus, cortexm.DCache]()
+	return wifi.New[WiFiBus, cache.NoCache]()
 }

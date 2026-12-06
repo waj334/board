@@ -10,19 +10,20 @@ include "base.td"
 
 defvar CYW4343WDriver = GoPackage<"pkg.si-go.dev/drivers/cypress/cyw4343w/wifi">;
 defvar CYW4343WCortexM = GoPackage<"pkg.si-go.dev/chip/arm/cortexm">;
+defvar CYW4343WCache = GoPackage<"cache">;
 
 // CYW4343WDriverDecls declares the driver types for a radio reached through
 // BusType, the bus NewBus returns.
-class CYW4343WDriverDecls<string BusType, string NewBus> {
+class CYW4343WDriverDecls<string BusType, string NewBus, string CacheType = "cortexm.DCache"> {
     list<Decl> decls = [
         TypeDecl<"${}Bus", BusType,
             ["${}Bus is the wifi.Bus the radio is driven through, as " # NewBus # " returns it."]>,
-        TypeDecl<"${}", "wifi.Cyw4343w[${}Bus, cortexm.DCache]",
+        TypeDecl<"${}", "wifi.Cyw4343w[${}Bus, " # CacheType # "]",
             ["${} is the CYW4343W driver for the radio; create it with New${}."]>,
-        TypeDecl<"${}Config", "wifi.Config[${}Bus, cortexm.DCache]", ["${}Config configures ${}."]>,
+        TypeDecl<"${}Config", "wifi.Config[${}Bus, " # CacheType # "]", ["${}Config configures ${}."]>,
     ];
     list<Decl> ctor = [
-        FuncDecl<"New${}", "() *${}", ["return wifi.New[${}Bus, cortexm.DCache]()"],
+        FuncDecl<"New${}", "() *${}", ["return wifi.New[${}Bus, " # CacheType # "]()"],
             ["New${} returns a driver for the radio; Configure it with a ${}Config."]>
     ];
 }
@@ -35,9 +36,9 @@ class CYW4343WDriverDecls<string BusType, string NewBus> {
 class CYW4343WGSPI<string Name, string Power, string Data, string CS, string Clock,
     string Comment = "CYW43439 Wi-Fi radio on gSPI.">
     : Component<Name> {
-    defvar drv = CYW4343WDriverDecls<"*wifi.SPIBus[*halfduplex.Bus]", "wifi.NewSPIBus">;
+    defvar drv = CYW4343WDriverDecls<"*wifi.SPIBus[*halfduplex.Bus]", "wifi.NewSPIBus", "cache.NoCache">;
     let families = ["rp2040", "rp2350"];
-    let imports = [HALPackage<"pio/halfduplex">, CYW4343WDriver, CYW4343WCortexM];
+    let imports = [HALPackage<"pio/halfduplex">, CYW4343WDriver, CYW4343WCache];
     let doc = ["${}: " # Comment];
     let decls = !listconcat(drv.decls, [
         VarDecl<"${}HostConfig",

@@ -9,10 +9,10 @@
 package xiaorp2350
 
 import (
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/i2c"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/pin"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/spi"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/hal/uart"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/i2c"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/pin"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/spi"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/uart"
 )
 
 // Header pins, as labeled on the board.
