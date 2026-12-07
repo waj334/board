@@ -10,6 +10,7 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | --- | --- | --- | --- | --- |
 | Adafruit Feather M0 Basic Proto *(+ Adalogger / RFM69 / RFM9x)* | [`adafruit/featherm0`](adafruit/featherm0) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, LED, battery voltage monitor, UART, SPI, I2C |
 | Adafruit Feather M0 Express | [`adafruit/featherm0express`](adafruit/featherm0express) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, NeoPixel, SPI flash pins, battery monitor, UART, SPI, I2C |
+| Adafruit Feather M0 WiFi | [`adafruit/featherm0wifi`](adafruit/featherm0wifi) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, ATWINC1500 Wi-Fi (`WiFi` + `netstack` hardware TCP/UDP/DNS binding), LED, battery monitor, UART, SPI, I2C |
 | Adafruit Feather M4 Express | [`adafruit/featherm4`](adafruit/featherm4) | ATSAMD51J19A | `atsamd51j19a` | Cortex-M4F, NeoPixel, battery monitor, UART, SPI, I2C |
 | Adafruit Feather M4 CAN Express | [`adafruit/featherm4can`](adafruit/featherm4can) | ATSAME51J19A | `atsame51j19a` | Cortex-M4F, CAN transceiver (`CANTX`/`CANRX`/`CANStandby`/`BoostEnable`), NeoPixel |
 | Adafruit Feather RP2350 | [`adafruit/featherrp2350`](adafruit/featherrp2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, HSTX (`CKP`/`CKN`, `D0`–`D2`), NeoPixel, optional PSRAM CS |
