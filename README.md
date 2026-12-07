@@ -1,0 +1,58 @@
+# SiGo Board Support Packages (`pkg.si-go.dev/board`)
+
+Board support packages for [SiGo](https://github.com/waj334/sigo). Each package maps a board's silkscreen pin labels, on-board LEDs/buttons, default UART/SPI/I2C buses, and integrated radios or peripherals onto the underlying [`pkg.si-go.dev/chip`](https://github.com/waj334/chip) HAL and [`pkg.si-go.dev/drivers`](https://github.com/waj334/drivers) drivers.
+
+## Supported Boards
+
+### Adafruit
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Adafruit Feather M0 Basic Proto *(+ Adalogger / RFM69 / RFM9x)* | [`adafruit/featherm0`](adafruit/featherm0) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, LED, battery voltage monitor, UART, SPI, I2C |
+| Adafruit Feather M0 Express | [`adafruit/featherm0express`](adafruit/featherm0express) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, NeoPixel, SPI flash pins, battery monitor, UART, SPI, I2C |
+| Adafruit Feather M4 Express | [`adafruit/featherm4`](adafruit/featherm4) | ATSAMD51J19A | `atsamd51j19a` | Cortex-M4F, NeoPixel, battery monitor, UART, SPI, I2C |
+| Adafruit Feather M4 CAN Express | [`adafruit/featherm4can`](adafruit/featherm4can) | ATSAME51J19A | `atsame51j19a` | Cortex-M4F, CAN transceiver (`CANTX`/`CANRX`/`CANStandby`/`BoostEnable`), NeoPixel |
+| Adafruit Feather RP2350 | [`adafruit/featherrp2350`](adafruit/featherrp2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, HSTX (`CKP`/`CKN`, `D0`–`D2`), NeoPixel, optional PSRAM CS |
+| Adafruit Grand Central M4 Express | [`adafruit/grandcentralm4`](adafruit/grandcentralm4) | ATSAMD51P20A | `atsamd51p20a` | Cortex-M4F (Mega form factor), NeoPixel, SD card SPI pins, multiple UART/SPI/I2C buses |
+| Adafruit ItsyBitsy M0 Express | [`adafruit/itsybitsym0`](adafruit/itsybitsym0) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, DotStar RGB LED, UART, SPI, I2C |
+| Adafruit ItsyBitsy M4 Express | [`adafruit/itsybitsym4`](adafruit/itsybitsym4) | ATSAMD51G19A | `atsamd51g19a` | Cortex-M4F, DotStar RGB LED, UART, SPI, I2C |
+| Adafruit Metro M4 Express | [`adafruit/metrom4`](adafruit/metrom4) | ATSAMD51J19A | `atsamd51j19a` | Cortex-M4F (Uno form factor), NeoPixel, RX/TX LEDs, UART, SPI, I2C |
+| Adafruit QT Py M0 | [`adafruit/qtpym0`](adafruit/qtpym0) | ATSAMD21E18A | `atsamd21e18a` | Cortex-M0+ (STEMMA QT), switched NeoPixel, UART, SPI, I2C |
+| Adafruit Trinket M0 | [`adafruit/trinketm0`](adafruit/trinketm0) | ATSAMD21E18A | `atsamd21e18a` | Cortex-M0+, DotStar RGB LED, UART, SPI, I2C |
+
+### Arduino
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Arduino GIGA R1 WiFi | [`arduino/gigar1wifi`](arduino/gigar1wifi) | STM32H747XI | `stm32h747xi`, `stm32h747xi-cm7`, `stm32h747xi-cm4` | Dual-core Cortex-M7 + Cortex-M4, Murata 1DX Wi-Fi/BT (`CYW4343W` SDIO), GIGA Display Shield DSI/GT911, QSPI flash, SDRAM, CAN, DAC, ATECC608A |
+| Arduino Nano 33 IoT | [`arduino/nano33iot`](arduino/nano33iot) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, NINA-W102 wiring, IMU I2C, UART, SPI, I2C |
+| Arduino Zero | [`arduino/zero`](arduino/zero) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, RX/TX/L LEDs, EDBG UART, SPI, I2C |
+
+### Espressif
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Espressif ESP32-C3-DevKitM-1 | [`espressif/esp32c3devkitm1`](espressif/esp32c3devkitm1) | ESP32-C3-MINI-1 | `esp32c3` | 160 MHz RV32IMC RISC-V, integrated 2.4 GHz 802.11b/g/n `WiFi`, WS2812 `NeoPixel` (`IO8` + `NeoPixelRMT`), `SwitchBoot` (`IO9`), USB-UART (`TX`/`RX`) & native USB (`USBDM`/`USBDP`) |
+
+### Pimoroni
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Pimoroni Plasma 2350 | [`pimoroni/plasma2350`](pimoroni/plasma2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, addressable LED strip terminals (`CLK`/`DATA`), RGB LED, Qw/ST I2C |
+| Pimoroni Plasma 2350 W | [`pimoroni/plasma2350w`](pimoroni/plasma2350w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, RM2 `CYW43439` `WiFi` (PIO half-duplex gSPI), LED strip terminals, RGB LED, Qw/ST I2C |
+
+### Raspberry Pi
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Raspberry Pi Pico | [`raspberrypi/pico`](raspberrypi/pico) | RP2040 | `rp2040` | Dual Cortex-M0+, on-board LED, SMPS mode, VBUS sense, supply monitor, UART, SPI, I2C |
+| Raspberry Pi Pico W | [`raspberrypi/picow`](raspberrypi/picow) | RP2040 | `rp2040` | Dual Cortex-M0+, Infineon `CYW43439` `WiFi` (PIO half-duplex gSPI), supply monitor, UART, SPI, I2C |
+| Raspberry Pi Pico 2 | [`raspberrypi/pico2`](raspberrypi/pico2) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, on-board LED, SMPS mode, VBUS sense, supply monitor, UART, SPI, I2C |
+| Raspberry Pi Pico 2 W | [`raspberrypi/pico2w`](raspberrypi/pico2w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, Infineon `CYW43439` `WiFi` (PIO half-duplex gSPI), supply monitor, UART, SPI, I2C |
+
+### Seeed Studio
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Seeed Studio XIAO RP2350 | [`seeed/xiaorp2350`](seeed/xiaorp2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, user LED, switched NeoPixel, battery ADC monitor, dual UART/SPI/I2C |
+| Seeed Studio XIAO SAMD21 | [`seeed/xiaosamd21`](seeed/xiaosamd21) | ATSAMD21G18A / E18A | `atsamd21e18a` | Cortex-M0+, user/RX/TX LEDs, UART, SPI, I2C |
