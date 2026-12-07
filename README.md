@@ -59,3 +59,9 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | Seeed Studio XIAO nRF52840 Sense | [`seeed/xiaonrf52840sense`](seeed/xiaonrf52840sense) | nRF52840 | `nrf52840` | All XIAO nRF52840 features + on-board ST `LSM6DS3TR-C` 6-axis IMU (`IMUI2C`) and PDM digital MEMS `Microphone` |
 | Seeed Studio XIAO RP2350 | [`seeed/xiaorp2350`](seeed/xiaorp2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, user LED, switched NeoPixel, battery ADC monitor, dual UART/SPI/I2C |
 | Seeed Studio XIAO SAMD21 | [`seeed/xiaosamd21`](seeed/xiaosamd21) | ATSAMD21G18A / E18A | `atsamd21e18a` | Cortex-M0+, user/RX/TX LEDs, UART, SPI, I2C |
+
+### Waveshare
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Waveshare RP2040-LCD-0.96 | [`waveshare/rp2040lcd096`](waveshare/rp2040lcd096) | RP2040 | `rp2040` | Dual Cortex-M0+, 0.96" 160×80 `ST7735S` IPS LCD (`LCDSPI` + 50 kHz PWM `LCDBL`), 2 MB QSPI flash, TPS63000 buck-boost (`SMPSMode`), ETA6096 LiPo charger & `VSYS/3` ADC monitor, USB CDC |
