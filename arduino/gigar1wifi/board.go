@@ -14,7 +14,7 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/i2c"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/qspi"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/sdio"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/sdmmc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/sdram"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/uart"
 	gigadisplay "pkg.si-go.dev/drivers/arduino/giga/display"
@@ -200,10 +200,10 @@ const (
 
 // Peripherals wired to the labeled pins.
 const (
-	UART0 = uart.UART1 // TX0/RX0 (USART1)
-	UART1 = uart.UART2 // TX1/RX1 (USART2)
-	UART2 = uart.UART4 // TX2/RX2 (UART4)
-	UART3 = uart.UART6 // TX3/RX3 (USART6)
+	UART0 = uart.USART1 // TX0/RX0 (USART1)
+	UART1 = uart.USART2 // TX1/RX1 (USART2)
+	UART2 = uart.UART4  // TX2/RX2 (UART4)
+	UART3 = uart.USART6 // TX3/RX3 (USART6)
 )
 
 var (
@@ -260,7 +260,7 @@ var (
 	// DisplayTouchConfig wires the touch controller, in the panel's portrait
 	// resolution. Configure the I2C bus first; set OnTouch on a copy, then pass
 	// it to gt911.NewGT911.
-	DisplayTouchConfig = gt911.Config[*i2c.I2C, pin.Pin]{I2C: i2c.I2C4, IRQ: TouchIRQ, Reset: TouchReset, XResolution: gigadisplay.Width, YResolution: gigadisplay.Height, InputMode: pin.Input, OutputMode: pin.Output, IRQMode: pin.RisingEdge}
+	DisplayTouchConfig = gt911.Config[*i2c.I2C, pin.Pin]{I2C: i2c.I2C4, IRQ: TouchIRQ, Reset: TouchReset, XResolution: gigadisplay.Width, YResolution: gigadisplay.Height, IRQMode: pin.RisingEdge}
 )
 
 // WiFi: Murata 1DX (CYW4343W) on SDIO. Power it with WLRegOn, and BTRegOn
@@ -268,7 +268,7 @@ var (
 type (
 	// WiFiBus is the wifi.Bus the radio is driven through, as wifi.NewSDIOBus
 	// returns it.
-	WiFiBus = *wifi.SDIOBus[sdio.SDIO]
+	WiFiBus = *wifi.SDIOBus[sdmmc.SDMMC]
 
 	// WiFi is the CYW4343W driver for the radio; create it with NewWiFi.
 	WiFi = wifi.Cyw4343w[WiFiBus, cortexm.DCache]
@@ -280,13 +280,13 @@ type (
 const (
 	// WiFiHost is the SDIO host wired to the radio. Configure it with
 	// WiFiHostConfig, then pass it and WiFiBusConfig to wifi.NewSDIOBus.
-	WiFiHost = sdio.SDIO1
+	WiFiHost = sdmmc.SDMMC1
 )
 
 var (
 	// WiFiHostConfig routes WiFiHost to the radio's SDIO lines. Set Enable, and
 	// DMA if wanted, on a copy.
-	WiFiHostConfig = sdio.Config{CK: pin.PC12, CMD: pin.PD2, Dn: [8]pin.Pin{pin.PC8, pin.PC9, pin.PC10, pin.PC11}}
+	WiFiHostConfig = sdmmc.Config{CK: pin.PC12, CMD: pin.PD2, Dn: [8]pin.Pin{pin.PC8, pin.PC9, pin.PC10, pin.PC11}}
 
 	// WiFiBusConfig describes the radio's wiring to wifi.NewSDIOBus.
 	WiFiBusConfig = wifi.SDIOBusConfig{HostWakeOOB: true}

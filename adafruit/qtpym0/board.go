@@ -1,5 +1,7 @@
 //go:build atsamd21e18a
 
+//sigo:textoffset 0x2000
+
 // Package qtpym0 names the pins and peripherals of the Adafruit QT Py M0
 // (ATSAMD21E18A) after its silkscreen.
 package qtpym0
@@ -50,7 +52,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART0 // TX/RX
-	SPI  = spi.SPI2   // SCK/MOSI/MISO
-	I2C  = i2c.I2C1   // SDA/SCL
+	UART = uart.SERCOM0 // TX/RX
+	SPI  = spi.SERCOM2  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM1  // SDA/SCL
 )

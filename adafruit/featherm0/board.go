@@ -1,5 +1,7 @@
 //go:build atsamd21g18a
 
+//sigo:textoffset 0x2000
+
 // Package featherm0 names the pins and peripherals of the Adafruit Feather
 // M0 Basic Proto (ATSAMD21G18A) after its silkscreen.
 //
@@ -48,7 +50,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART0 // TX/RX
-	SPI  = spi.SPI4   // SCK/MOSI/MISO
-	I2C  = i2c.I2C3   // SDA/SCL
+	UART = uart.SERCOM0 // TX/RX
+	SPI  = spi.SERCOM4  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM3  // SDA/SCL
 )

@@ -20,6 +20,7 @@ import (
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/hal/rmt"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/hal/spi"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/hal/uart"
+	"pkg.si-go.dev/drivers/espressif/esp32/bluetooth"
 	"pkg.si-go.dev/drivers/espressif/esp32/wifi"
 )
 
@@ -90,4 +91,26 @@ func NewWiFi(cfg WiFiConfig) *WiFi {
 // Init to power up the radio.
 func NewDefaultWiFi() *WiFi {
 	return wifi.NewDefault()
+}
+
+// Bluetooth: integrated 2.4 GHz Bluetooth Low Energy (BLE 5.0) radio.
+type (
+	// Bluetooth is the ESP32-C3 BLE 5.0 controller for the on-chip radio;
+	// create it with NewBluetooth or NewDefaultBluetooth.
+	Bluetooth = bluetooth.Device
+
+	// BluetoothConfig configures Bluetooth.
+	BluetoothConfig = bluetooth.Config
+)
+
+// NewBluetooth returns a BLE 5.0 controller configured with cfg; call Init (or
+// Initialize) to power up the radio.
+func NewBluetooth(cfg BluetoothConfig) *Bluetooth {
+	return bluetooth.New(cfg)
+}
+
+// NewDefaultBluetooth returns a BLE 5.0 controller with
+// bluetooth.DefaultConfig(); call Init (or Initialize) to power up the radio.
+func NewDefaultBluetooth() *Bluetooth {
+	return bluetooth.NewDefault()
 }

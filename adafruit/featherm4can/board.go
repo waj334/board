@@ -1,5 +1,7 @@
 //go:build atsame51j19a
 
+//sigo:textoffset 0x4000
+
 // Package featherm4can names the pins and peripherals of the Adafruit
 // Feather M4 CAN Express (ATSAME51J19A) after its silkscreen.
 package featherm4can
@@ -61,7 +63,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART5 // TX/RX
-	SPI  = spi.SPI1   // SCK/MOSI/MISO
-	I2C  = i2c.I2C2   // SDA/SCL
+	UART = uart.SERCOM5 // TX/RX
+	SPI  = spi.SERCOM1  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM2  // SDA/SCL
 )

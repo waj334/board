@@ -1,5 +1,7 @@
 //go:build atsamd51j19a
 
+//sigo:textoffset 0x4000
+
 // Package metrom4 names the pins and peripherals of the Adafruit Metro M4
 // Express (ATSAMD51J19A) after its silkscreen.
 package metrom4
@@ -52,7 +54,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART3 // TX/RX
-	SPI  = spi.SPI2   // SCK/MOSI/MISO
-	I2C  = i2c.I2C5   // SDA/SCL
+	UART = uart.SERCOM3 // TX/RX
+	SPI  = spi.SERCOM2  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM5  // SDA/SCL
 )

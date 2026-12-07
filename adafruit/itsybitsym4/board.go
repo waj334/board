@@ -1,5 +1,7 @@
 //go:build atsamd51g19a
 
+//sigo:textoffset 0x4000
+
 // Package itsybitsym4 names the pins and peripherals of the Adafruit
 // ItsyBitsy M4 Express (ATSAMD51G19A) after its silkscreen.
 package itsybitsym4
@@ -49,7 +51,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART3 // TX/RX
-	SPI  = spi.SPI1   // SCK/MOSI/MISO
-	I2C  = i2c.I2C2   // SDA/SCL
+	UART = uart.SERCOM3 // TX/RX
+	SPI  = spi.SERCOM1  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM2  // SDA/SCL
 )

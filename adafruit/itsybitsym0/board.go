@@ -1,5 +1,7 @@
 //go:build atsamd21g18a
 
+//sigo:textoffset 0x2000
+
 // Package itsybitsym0 names the pins and peripherals of the Adafruit
 // ItsyBitsy M0 Express (ATSAMD21G18A) after its silkscreen.
 package itsybitsym0
@@ -51,7 +53,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART0 // TX/RX
-	SPI  = spi.SPI4   // SCK/MOSI/MISO
-	I2C  = i2c.I2C3   // SDA/SCL
+	UART = uart.SERCOM0 // TX/RX
+	SPI  = spi.SERCOM4  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM3  // SDA/SCL
 )

@@ -1,5 +1,7 @@
 //go:build atsamd51p20a
 
+//sigo:textoffset 0x4000
+
 // Package grandcentralm4 names the pins and peripherals of the Adafruit
 // Grand Central M4 Express (ATSAMD51P20A) after its silkscreen.
 package grandcentralm4
@@ -117,12 +119,12 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART  = uart.UART0 // TX/RX
-	UART1 = uart.UART4 // TX1/RX1
-	UART2 = uart.UART1 // TX2/RX2
-	UART3 = uart.UART5 // TX3/RX3
-	SPI   = spi.SPI7   // SCK/MOSI/MISO
-	SDSPI = spi.SPI2   // SDSCK/SDMOSI/SDMISO (microSD slot)
-	I2C   = i2c.I2C3   // SDA/SCL
-	I2C1  = i2c.I2C6   // SDA1/SCL1
+	UART  = uart.SERCOM0 // TX/RX
+	UART1 = uart.SERCOM4 // TX1/RX1
+	UART2 = uart.SERCOM1 // TX2/RX2
+	UART3 = uart.SERCOM5 // TX3/RX3
+	SPI   = spi.SERCOM7  // SCK/MOSI/MISO
+	SDSPI = spi.SERCOM2  // SDSCK/SDMOSI/SDMISO (microSD slot)
+	I2C   = i2c.SERCOM3  // SDA/SCL
+	I2C1  = i2c.SERCOM6  // SDA1/SCL1
 )

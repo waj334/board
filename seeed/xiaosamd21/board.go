@@ -1,5 +1,7 @@
 //go:build atsamd21e18a
 
+//sigo:textoffset 0x2000
+
 // Package xiaosamd21 names the pins and peripherals of the Seeed Studio XIAO
 // SAMD21 (ATSAMD21E18A) after its silkscreen.
 package xiaosamd21
@@ -53,7 +55,7 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART = uart.UART4 // TX/RX
-	SPI  = spi.SPI0   // SCK/MOSI/MISO
-	I2C  = i2c.I2C2   // SDA/SCL
+	UART = uart.SERCOM4 // TX/RX
+	SPI  = spi.SERCOM0  // SCK/MOSI/MISO
+	I2C  = i2c.SERCOM2  // SDA/SCL
 )

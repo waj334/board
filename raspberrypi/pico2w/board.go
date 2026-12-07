@@ -19,6 +19,7 @@ import (
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/pio/halfduplex"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/spi"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/uart"
+	"pkg.si-go.dev/drivers/cypress/cyw4343w/bluetooth"
 	"pkg.si-go.dev/drivers/cypress/cyw4343w/wifi"
 )
 
@@ -106,4 +107,22 @@ var (
 // NewWiFi returns a driver for the radio; Configure it with a WiFiConfig.
 func NewWiFi() *WiFi {
 	return wifi.New[WiFiBus, cache.NoCache]()
+}
+
+// Bluetooth: CYW43439 Bluetooth radio over the shared gSPI backplane.
+type (
+	// BluetoothBus is the shared-bus HCI transport returned by WiFi.OpenBluetooth.
+	BluetoothBus = wifi.BluetoothBus[WiFiBus, cache.NoCache]
+
+	// Bluetooth is the CYW4343W HCI driver for the radio's Bluetooth core.
+	Bluetooth = bluetooth.Device
+
+	// BluetoothConfig configures Bluetooth. Pass the *BluetoothBus returned by
+	// WiFi.OpenBluetooth as Transport.
+	BluetoothConfig = bluetooth.Config
+)
+
+// NewBluetooth returns a driver for the radio's Bluetooth core.
+func NewBluetooth(cfg BluetoothConfig) *Bluetooth {
+	return bluetooth.New(cfg)
 }

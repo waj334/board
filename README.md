@@ -32,27 +32,29 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
-| Espressif ESP32-C3-DevKitM-1 | [`espressif/esp32c3devkitm1`](espressif/esp32c3devkitm1) | ESP32-C3-MINI-1 | `esp32c3` | 160 MHz RV32IMC RISC-V, integrated 2.4 GHz 802.11b/g/n `WiFi`, WS2812 `NeoPixel` (`IO8` + `NeoPixelRMT`), `SwitchBoot` (`IO9`), USB-UART (`TX`/`RX`) & native USB (`USBDM`/`USBDP`) |
+| Espressif ESP32-C3-DevKitM-1 | [`espressif/esp32c3devkitm1`](espressif/esp32c3devkitm1) | ESP32-C3-MINI-1 | `esp32c3` | 160 MHz RV32IMC RISC-V, integrated 2.4 GHz 802.11b/g/n `WiFi` & BLE 5.0 `Bluetooth` (coex), WS2812 `NeoPixel` (`IO8` + `NeoPixelRMT`), `SwitchBoot` (`IO9`), USB-UART (`TX`/`RX`) & native USB (`USBDM`/`USBDP`) |
 
 ### Pimoroni
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
 | Pimoroni Plasma 2350 | [`pimoroni/plasma2350`](pimoroni/plasma2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, addressable LED strip terminals (`CLK`/`DATA`), RGB LED, Qw/ST I2C |
-| Pimoroni Plasma 2350 W | [`pimoroni/plasma2350w`](pimoroni/plasma2350w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, RM2 `CYW43439` `WiFi` (PIO half-duplex gSPI), LED strip terminals, RGB LED, Qw/ST I2C |
+| Pimoroni Plasma 2350 W | [`pimoroni/plasma2350w`](pimoroni/plasma2350w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, RM2 `CYW43439` `WiFi` & `Bluetooth` (PIO half-duplex gSPI), LED strip terminals, RGB LED, Qw/ST I2C |
 
 ### Raspberry Pi
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
 | Raspberry Pi Pico | [`raspberrypi/pico`](raspberrypi/pico) | RP2040 | `rp2040` | Dual Cortex-M0+, on-board LED, SMPS mode, VBUS sense, supply monitor, UART, SPI, I2C |
-| Raspberry Pi Pico W | [`raspberrypi/picow`](raspberrypi/picow) | RP2040 | `rp2040` | Dual Cortex-M0+, Infineon `CYW43439` `WiFi` (PIO half-duplex gSPI), supply monitor, UART, SPI, I2C |
+| Raspberry Pi Pico W | [`raspberrypi/picow`](raspberrypi/picow) | RP2040 | `rp2040` | Dual Cortex-M0+, Infineon `CYW43439` `WiFi` & `Bluetooth` (PIO half-duplex gSPI), supply monitor, UART, SPI, I2C |
 | Raspberry Pi Pico 2 | [`raspberrypi/pico2`](raspberrypi/pico2) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, on-board LED, SMPS mode, VBUS sense, supply monitor, UART, SPI, I2C |
-| Raspberry Pi Pico 2 W | [`raspberrypi/pico2w`](raspberrypi/pico2w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, Infineon `CYW43439` `WiFi` (PIO half-duplex gSPI), supply monitor, UART, SPI, I2C |
+| Raspberry Pi Pico 2 W | [`raspberrypi/pico2w`](raspberrypi/pico2w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, Infineon `CYW43439` `WiFi` & `Bluetooth` (PIO half-duplex gSPI), supply monitor, UART, SPI, I2C |
 
 ### Seeed Studio
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
+| Seeed Studio XIAO nRF52840 | [`seeed/xiaonrf52840`](seeed/xiaonrf52840) | nRF52840 | `nrf52840` | 64 MHz Cortex-M4F, BLE 5.4, BT Mesh, 802.15.4, Thread 1.3, Zigbee 3.0, ANT, ESB/2.4 GHz, NFC-A (`NFC1`/`NFC2`), 2 MB P25Q16H QSPI flash, RGB LED, BQ25101 LiPo charger & ADC monitor, USB CDC |
+| Seeed Studio XIAO nRF52840 Sense | [`seeed/xiaonrf52840sense`](seeed/xiaonrf52840sense) | nRF52840 | `nrf52840` | All XIAO nRF52840 features + on-board ST `LSM6DS3TR-C` 6-axis IMU (`IMUI2C`) and PDM digital MEMS `Microphone` |
 | Seeed Studio XIAO RP2350 | [`seeed/xiaorp2350`](seeed/xiaorp2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, user LED, switched NeoPixel, battery ADC monitor, dual UART/SPI/I2C |
 | Seeed Studio XIAO SAMD21 | [`seeed/xiaosamd21`](seeed/xiaosamd21) | ATSAMD21G18A / E18A | `atsamd21e18a` | Cortex-M0+, user/RX/TX LEDs, UART, SPI, I2C |

@@ -1,5 +1,7 @@
 //go:build atsamd21g18a
 
+//sigo:textoffset 0x2000
+
 // Package nano33iot names the pins and peripherals of the Arduino Nano 33
 // IoT (ATSAMD21G18A) after its silkscreen.
 package nano33iot
@@ -60,9 +62,9 @@ const (
 
 // Peripherals wired to the labeled pins.
 var (
-	UART     = uart.UART5 // TX/RX
-	NINAUART = uart.UART3 // NINATX/NINARX (u-blox NINA-W102)
-	SPI      = spi.SPI1   // SCK/MOSI/MISO
-	NINASPI  = spi.SPI2   // NINASCK/NINAMOSI/NINAMISO (u-blox NINA-W102)
-	I2C      = i2c.I2C4   // SDA/SCL
+	UART     = uart.SERCOM5 // TX/RX
+	NINAUART = uart.SERCOM3 // NINATX/NINARX (u-blox NINA-W102)
+	SPI      = spi.SERCOM1  // SCK/MOSI/MISO
+	NINASPI  = spi.SERCOM2  // NINASCK/NINAMOSI/NINAMISO (u-blox NINA-W102)
+	I2C      = i2c.SERCOM4  // SDA/SCL
 )
