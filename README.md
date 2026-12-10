@@ -27,6 +27,7 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | --- | --- | --- | --- | --- |
 | Arduino GIGA R1 WiFi | [`arduino/gigar1wifi`](arduino/gigar1wifi) | STM32H747XI | `stm32h747xi`, `stm32h747xi-cm7`, `stm32h747xi-cm4` | Dual-core Cortex-M7 + Cortex-M4, Murata 1DX Wi-Fi/BT (`CYW4343W` SDIO), GIGA Display Shield DSI/GT911, QSPI flash, SDRAM, CAN, DAC, ATECC608A |
 | Arduino Nano 33 IoT | [`arduino/nano33iot`](arduino/nano33iot) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, NINA-W102 wiring, IMU I2C, UART, SPI, I2C |
+| Arduino Nano ESP32 | [`arduino/nanoesp32`](arduino/nanoesp32) | ESP32-S3 (NORA-W106) | `esp32s3` | Dual Xtensa LX7, integrated Wi-Fi/BLE, RGB LED, USB Serial/JTAG console, UART, SPI, I2C |
 | Arduino Zero | [`arduino/zero`](arduino/zero) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, RX/TX/L LEDs, EDBG UART, SPI, I2C |
 
 ### Espressif
