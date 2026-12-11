@@ -160,7 +160,7 @@ type (
 	Bluetooth       = bluetooth.Device
 	BluetoothConfig = bluetooth.Config
 
-	MeshNode         = mesh.Node[*mesh.RadioBearer]
+	MeshNode         = mesh.Node
 	MeshBearer       = mesh.RadioBearer
 	MeshBearerConfig = mesh.RadioBearerConfig
 
