@@ -1,0 +1,37 @@
+//go:build atsamd21g18a
+
+package zero
+
+import (
+	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/hal/usb"
+	"pkg.si-go.dev/drivers/arduino/bootloader"
+	"pkg.si-go.dev/drivers/usb/cdc"
+)
+
+// USB identifiers the board's USB serial port enumerates with.
+const (
+	USBVendorID  uint16 = 0x2341 // Arduino
+	USBProductID uint16 = 0x804D // Zero native port
+)
+
+// USB is the native Full-Speed USB 2.0 device controller.
+var USB = usb.USB
+
+// USBSerial is a USB CDC ACM serial port on USB.
+type USBSerial = cdc.Device[*usb.Usb]
+
+// ConfigureUSBSerial starts serial on USB with rxBuf and txBuf as its
+// buffers. Opening the port at 1200 bps resets the board into
+// the SAM-BA bootloader.
+//
+// The USB controller runs from GCLK0, so call atsamd21.DefaultClocks first.
+func ConfigureUSBSerial(serial *USBSerial, rxBuf, txBuf []byte) error {
+	return bootloader.InitAutoReset(serial, USB, bootloader.Config{
+		VendorID:     USBVendorID,
+		ProductID:    USBProductID,
+		Manufacturer: "SiGo",
+		Product:      "Arduino Zero",
+		RXBuffer:     rxBuf,
+		TXBuffer:     txBuf,
+	})
+}

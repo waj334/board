@@ -120,9 +120,12 @@ func ConfigureQSPI() error { return xiaonrf52840.ConfigureQSPI() }
 // ReadBatteryMillivolts samples the LiPo battery voltage in millivolts via AIN7.
 func ReadBatteryMillivolts() (uint32, error) { return xiaonrf52840.ReadBatteryMillivolts() }
 
+// USBSerial is a USB CDC ACM serial port on USB.
+type USBSerial = cdc.Device[*usb.Usbd]
+
 // ConfigureUSBSerial initializes the native USB CDC ACM serial port with
 // 1200-bps touch UF2 bootloader auto-reset (VID 0x2886, PID 0x8045).
-func ConfigureUSBSerial(serial *cdc.Device[*usb.Usbd], rxBuf, txBuf []byte) error {
+func ConfigureUSBSerial(serial *USBSerial, rxBuf, txBuf []byte) error {
 	return bootloader.InitAutoReset(serial, USB, bootloader.Config{
 		VendorID:     USBVendorID,
 		ProductID:    USBProductID,

@@ -17,7 +17,6 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/hal/spi"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/hal/uart"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/hal/usb"
 	"pkg.si-go.dev/drivers/microchip/winc"
 )
 
@@ -62,7 +61,6 @@ var (
 	UART = uart.SERCOM0 // TX/RX
 	SPI  = spi.SERCOM4  // SCK/MOSI/MISO (shared with on-board ATWINC1500)
 	I2C  = i2c.SERCOM3  // SDA/SCL
-	USB  = usb.USB
 )
 
 // Concrete ATWINC1500 driver types instantiated for the board's SERCOM4 SPI bus.
