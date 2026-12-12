@@ -17,16 +17,17 @@ const (
 // USB is the USB2 OTG_FS controller, wired to the USB-C connector.
 var USB = usb.OTG2_FS
 
-// USBSerial is a USB CDC ACM serial port on USB.
-type USBSerial = cdc.Device[*usb.OTG]
+// USBSerial is the board's USB CDC ACM serial port. ConfigureUSBSerial starts
+// it.
+var USBSerial cdc.Device[*usb.OTG]
 
-// ConfigureUSBSerial starts serial on USB with rxBuf and txBuf as its
+// ConfigureUSBSerial starts USBSerial on USB with rxBuf and txBuf as its
 // buffers. Opening the port at 1200 bps resets the board into
 // the DFU bootloader.
 //
 // Only the Cortex-M7 core drives the USB-C port.
-func ConfigureUSBSerial(serial *USBSerial, rxBuf, txBuf []byte) error {
-	return bootloader.InitAutoReset(serial, USB, bootloader.Config{
+func ConfigureUSBSerial(rxBuf, txBuf []byte) error {
+	return bootloader.InitAutoReset(&USBSerial, USB, bootloader.Config{
 		VendorID:     USBVendorID,
 		ProductID:    USBProductID,
 		Manufacturer: "SiGo",

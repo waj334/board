@@ -17,14 +17,15 @@ const (
 // USB is the native Full-Speed USB 2.0 device controller.
 var USB = &usb.USBCTRL
 
-// USBSerial is a USB CDC ACM serial port on USB.
-type USBSerial = cdc.Device[*usb.UsbCtrl]
+// USBSerial is the board's USB CDC ACM serial port. ConfigureUSBSerial starts
+// it.
+var USBSerial cdc.Device[*usb.UsbCtrl]
 
-// ConfigureUSBSerial starts serial on USB with rxBuf and txBuf as its
+// ConfigureUSBSerial starts USBSerial on USB with rxBuf and txBuf as its
 // buffers. Opening the port at 1200 bps resets the board into
 // the boot ROM's USB bootloader (BOOTSEL).
-func ConfigureUSBSerial(serial *USBSerial, rxBuf, txBuf []byte) error {
-	return bootloader.InitAutoReset(serial, USB, bootloader.Config{
+func ConfigureUSBSerial(rxBuf, txBuf []byte) error {
+	return bootloader.InitAutoReset(&USBSerial, USB, bootloader.Config{
 		VendorID:     USBVendorID,
 		ProductID:    USBProductID,
 		Manufacturer: "SiGo",

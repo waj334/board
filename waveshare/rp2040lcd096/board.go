@@ -246,13 +246,15 @@ func BootButtonPressed() bool {
 	return rp2040.BootSelPressed()
 }
 
-// USBSerial is a USB CDC ACM serial port on USB.
-type USBSerial = cdc.Device[*usb.UsbCtrl]
+// USBSerial is the board's USB CDC ACM serial port. ConfigureUSBSerial starts
+// it.
+var USBSerial cdc.Device[*usb.UsbCtrl]
 
-// ConfigureUSBSerial initializes the native RP2040 USB CDC ACM serial port with
-// 1200-bps touch UF2 bootloader auto-reset (VID 0x2E8A, PID 0x000A).
-func ConfigureUSBSerial(serial *USBSerial, rxBuf, txBuf []byte) error {
-	return bootloader.InitAutoReset(serial, USB, bootloader.Config{
+// ConfigureUSBSerial starts USBSerial, the native RP2040 USB CDC ACM serial
+// port, with rxBuf and txBuf as its buffers and 1200-bps touch UF2
+// bootloader auto-reset (VID 0x2E8A, PID 0x000A).
+func ConfigureUSBSerial(rxBuf, txBuf []byte) error {
+	return bootloader.InitAutoReset(&USBSerial, USB, bootloader.Config{
 		VendorID:     USBVendorID,
 		ProductID:    USBProductID,
 		Manufacturer: "SiGo",
