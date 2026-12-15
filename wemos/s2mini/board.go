@@ -18,7 +18,11 @@
 // flash needs no button.
 //
 // GPIO26 (the PSRAM's chip select on FN4R2 parts) and GPIO27-32 (the
-// flash) are not on the headers.
+// flash) are not on the headers. GPIO39 and GPIO40 on the headers are two
+// of the ESP32-S2's external JTAG signals (GPIO39-42).
+//
+// NewWiFi configures the ESP32-S2's integrated 2.4 GHz Wi-Fi radio; the S2
+// has no Bluetooth radio.
 package s2mini
 
 import (
@@ -27,15 +31,20 @@ import (
 	"pkg.si-go.dev/chip/xtensa/platform/espressif/esp32s2"
 	"pkg.si-go.dev/chip/xtensa/platform/espressif/esp32s2/hal/pin"
 	"pkg.si-go.dev/chip/xtensa/platform/espressif/esp32s2/hal/usb"
+	"pkg.si-go.dev/drivers/espressif/esp32/wifi"
 	"pkg.si-go.dev/drivers/usb/cdc"
 )
 
-// On-board devices.
+// On-board devices and debug pins.
 const (
-	LED    = pin.GPIO15 // blue LED, active high
-	Button = pin.GPIO0  // "0" button, active low; held at reset: ROM loader
-	USBDM  = pin.GPIO19 // USB D-
-	USBDP  = pin.GPIO20 // USB D+
+	LED     = pin.GPIO15 // blue LED, active high
+	Button  = pin.GPIO0  // "0" button, active low; held at reset: ROM loader
+	USBDM   = pin.GPIO19 // USB D-
+	USBDP   = pin.GPIO20 // USB D+
+	JTAGTCK = pin.GPIO39 // MTCK (header pin 39)
+	JTAGTDO = pin.GPIO40 // MTDO (header pin 40)
+	JTAGTDI = pin.GPIO41 // MTDI (internal/pad)
+	JTAGTMS = pin.GPIO42 // MTMS (internal/pad)
 )
 
 // USB identifiers of the board's serial port: the ones Lolin's Arduino
@@ -88,4 +97,26 @@ func onLineState(dtr, rts bool) {
 	case !prevDTR && prevRTS && !dtr && !rts:
 		esp32s2.SystemReset()
 	}
+}
+
+// WiFi: integrated 2.4 GHz 802.11b/g/n Wi-Fi radio.
+type (
+	// WiFi is the ESP32-S2 Wi-Fi driver for the on-chip radio; create it with
+	// NewWiFi or NewDefaultWiFi.
+	WiFi = wifi.Device
+
+	// WiFiConfig configures WiFi.
+	WiFiConfig = wifi.Config
+)
+
+// NewWiFi returns a Wi-Fi controller configured with cfg; call Init to power
+// up the radio.
+func NewWiFi(cfg WiFiConfig) *WiFi {
+	return wifi.New(cfg)
+}
+
+// NewDefaultWiFi returns a Wi-Fi controller with wifi.DefaultConfig(); call
+// Init to power up the radio.
+func NewDefaultWiFi() *WiFi {
+	return wifi.NewDefault()
 }

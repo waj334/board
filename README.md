@@ -77,4 +77,4 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
-| Wemos S2 Mini V1.0.0 | [`wemos/s2mini`](wemos/s2mini) | ESP32-S2FH4 / ESP32-S2FN4R2 | `esp32s2` | Xtensa LX7, 4 MB flash (2 MB PSRAM on FN4R2), blue LED (GPIO15), 0 button (GPIO0), USB CDC console on the native USB OTG port |
+| Wemos S2 Mini V1.0.0 | [`wemos/s2mini`](wemos/s2mini) | ESP32-S2FH4 / ESP32-S2FN4R2 | `esp32s2` | Xtensa LX7, 4 MB flash (2 MB PSRAM on FN4R2), integrated 2.4 GHz Wi-Fi, blue LED (GPIO15), 0 button (GPIO0), USB CDC console on the native USB OTG port |
