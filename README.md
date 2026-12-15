@@ -30,6 +30,12 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | Arduino Nano ESP32 | [`arduino/nanoesp32`](arduino/nanoesp32) | ESP32-S3 (NORA-W106) | `esp32s3` | Dual Xtensa LX7, integrated Wi-Fi/BLE, RGB LED, USB Serial/JTAG console, UART, SPI, I2C |
 | Arduino Zero | [`arduino/zero`](arduino/zero) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, RX/TX/L LEDs, EDBG UART, SPI, I2C, native USB CDC |
 
+### EC Buying
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| EC Buying STM32H750VBT6 Core Board | [`ecbuying/stm32h750core`](ecbuying/stm32h750core) | STM32H750VBT6 | `stm32h750vb`, `stm32h750vb-qspi` | Cortex-M7, 128 KB internal flash, QSPI flash (execute in place), LED, USB CDC on OTG_FS |
+
 ### Espressif
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
@@ -66,3 +72,9 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
 | Waveshare RP2040-LCD-0.96 | [`waveshare/rp2040lcd096`](waveshare/rp2040lcd096) | RP2040 | `rp2040` | Dual Cortex-M0+, 0.96" 160×80 `ST7735S` IPS LCD (`LCDSPI` + 50 kHz PWM `LCDBL`), 2 MB QSPI flash, TPS63000 buck-boost (`SMPSMode`), ETA6096 LiPo charger & `VSYS/3` ADC monitor, USB CDC |
+
+### Wemos (Lolin)
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Wemos S2 Mini V1.0.0 | [`wemos/s2mini`](wemos/s2mini) | ESP32-S2FH4 / ESP32-S2FN4R2 | `esp32s2` | Xtensa LX7, 4 MB flash (2 MB PSRAM on FN4R2), blue LED (GPIO15), 0 button (GPIO0), USB CDC console on the native USB OTG port |
