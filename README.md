@@ -30,17 +30,17 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | Arduino Nano ESP32 | [`arduino/nanoesp32`](arduino/nanoesp32) | ESP32-S3 (NORA-W106) | `esp32s3` | Dual Xtensa LX7, integrated Wi-Fi/BLE, RGB LED, USB Serial/JTAG console, UART, SPI, I2C |
 | Arduino Zero | [`arduino/zero`](arduino/zero) | ATSAMD21G18A | `atsamd21g18a` | Cortex-M0+, RX/TX/L LEDs, EDBG UART, SPI, I2C, native USB CDC |
 
-### EC Buying
-
-| Board | Package | MCU | `--cpu` Target | On-Board Features |
-| --- | --- | --- | --- | --- |
-| EC Buying STM32H750VBT6 Core Board | [`ecbuying/stm32h750core`](ecbuying/stm32h750core) | STM32H750VBT6 | `stm32h750vb`, `stm32h750vb-qspi` | Cortex-M7, 128 KB internal flash, QSPI flash (execute in place), LED, USB CDC on OTG_FS |
-
 ### Espressif
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
 | Espressif ESP32-C3-DevKitM-1 | [`espressif/esp32c3devkitm1`](espressif/esp32c3devkitm1) | ESP32-C3-MINI-1 | `esp32c3` | 160 MHz RV32IMC RISC-V, integrated 2.4 GHz 802.11b/g/n `WiFi` & BLE 5.0 `Bluetooth` (coex), WS2812 `NeoPixel` (`IO8` + `NeoPixelRMT`), `SwitchBoot` (`IO9`), USB-UART (`TX`/`RX`) & native USB (`USBDM`/`USBDP`) |
+
+### FANKE
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| FANKE FK750M1-VBT6 | [`fanke/fk750m1`](fanke/fk750m1) | STM32H750VBT6 | `stm32h750vb` | Cortex-M7, 128 KB internal flash, 8 MB QSPI flash (execute in place with the `qspi_boot` tag, CMSIS flash loader in `qspiloader`), LED (active low), ST7789V display connector pins, microSD, USB CDC on OTG_FS |
 
 ### Pimoroni
 

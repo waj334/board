@@ -1,6 +1,6 @@
-//go:build stm32h750vb || stm32h750vb_qspi
+//go:build stm32h750vb
 
-package stm32h750core
+package fk750m1
 
 import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/usb"
