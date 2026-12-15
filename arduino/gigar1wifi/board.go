@@ -11,12 +11,12 @@ package gigar1wifi
 
 import (
 	"pkg.si-go.dev/chip/arm/cortexm"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/i2c"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/pin"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/qspi"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/sdmmc"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/sdram"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/uart"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/i2c"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/pin"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/qspi"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/sdmmc"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/sdram"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/uart"
 	gigadisplay "pkg.si-go.dev/drivers/arduino/giga/display"
 	"pkg.si-go.dev/drivers/cypress/cyw4343w/wifi"
 	"pkg.si-go.dev/drivers/goodix/gt911"

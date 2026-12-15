@@ -3,7 +3,7 @@
 package gigar1wifi
 
 import (
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/usb"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/usb"
 	"pkg.si-go.dev/drivers/arduino/bootloader"
 	"pkg.si-go.dev/drivers/usb/cdc"
 )
