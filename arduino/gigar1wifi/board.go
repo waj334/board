@@ -214,7 +214,23 @@ var (
 
 // On-board components, in the shape their drivers take.
 
-// Flash: 16 MiB QSPI NOR flash.
+// Flash: 16 MiB QSPI NOR flash (AT25SF128A).
+const (
+	// FlashAddress is where QUADSPI maps the flash.
+	FlashAddress = 0x90000000
+
+	// FlashSize is the flash's capacity in bytes.
+	FlashSize = 16 << 20
+
+	// FlashSizeField is the QUADSPI FSIZE value to use with the flash: 24, a
+	// 32 MiB window (2^(24+1) bytes), one step larger than the flash.
+	// Erratum "QUADSPI memory-mapped read of last memory byte fails"
+	// (STM32H7 errata sheet): with the window ending at the flash's last
+	// byte, repeated memory-mapped reads of that byte stall the AXI bus,
+	// which hangs the CPU and the debugger. The upper 16 MiB alias the flash.
+	FlashSizeField = 24
+)
+
 var (
 	// Flash is the QUADSPI controller wired to the flash.
 	Flash = qspi.QSPI
@@ -222,7 +238,7 @@ var (
 	// FlashConfig selects the flash on bank 1 in quad mode and gives its size
 	// and pins. Set Enable, Prescaler, CSHighCycles and SampleShift for the
 	// QUADSPI kernel clock on a copy, then pass it to Flash.Configure.
-	FlashConfig = qspi.Config{Signaling: qspi.QuadMode, Selection: qspi.Flash0, Size: 23, CLK: QSPIClock, BK1_NCS: QSPICS, BK1_IO0: QSPIIO0, BK1_IO1: QSPIIO1, BK1_IO2: QSPIIO2, BK1_IO3: QSPIIO3}
+	FlashConfig = qspi.Config{Signaling: qspi.QuadMode, Selection: qspi.Flash0, Size: FlashSizeField, CLK: QSPIClock, BK1_NCS: QSPICS, BK1_IO0: QSPIIO0, BK1_IO1: QSPIIO1, BK1_IO2: QSPIIO2, BK1_IO3: QSPIIO3}
 )
 
 // SDRAM: 8 MiB SDRAM (AS4C4M16SA or M12L64164A, 4M x 16) on FMC SDRAM bank
