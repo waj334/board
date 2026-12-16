@@ -49,6 +49,12 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | Pimoroni Plasma 2350 | [`pimoroni/plasma2350`](pimoroni/plasma2350) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, addressable LED strip terminals (`CLK`/`DATA`), RGB LED, Qw/ST I2C, USB CDC |
 | Pimoroni Plasma 2350 W | [`pimoroni/plasma2350w`](pimoroni/plasma2350w) | RP2350 | `rp2350`, `rp2350-riscv` | Dual Cortex-M33 / Hazard3 RISC-V, RM2 `CYW43439` `WiFi` & `Bluetooth` (PIO half-duplex gSPI), LED strip terminals, RGB LED, Qw/ST I2C, USB CDC |
 
+### PJRC
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| PJRC Teensy 4.1 | [`pjrc/teensy41`](pjrc/teensy41) | MIMXRT1062DVJ6B | `imxrt1062` | 600 MHz Cortex-M7, 8 MB QSPI XIP flash (HalfKay HID programming + 134-baud auto-reboot), optional QSPI PSRAM (`-tags psram`), orange LED (D13), 8 LPUARTs, 2 LPSPIs, 3 LPI2Cs, microSD pins, two High-Speed 480 Mbit/s USB CDC ACM ports (`16C0:048B`: `stdio` + `debug`) |
+
 ### Raspberry Pi
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
