@@ -32,6 +32,7 @@ func ConfigureUSBSerial(rxBuf, txBuf []byte) error {
 		ProductID:    USBProductID,
 		Manufacturer: "SiGo",
 		Product:      "Adafruit Feather M0",
+		Magic:        bootloader.UF2Magic,
 		RXBuffer:     rxBuf,
 		TXBuffer:     txBuf,
 	})
