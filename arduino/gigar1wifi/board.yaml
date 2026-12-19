@@ -1,0 +1,6 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Arduino GIGA R1 WiFi
+vendor: Arduino
+cpus: [stm32h747xi-cm7, stm32h747xi-cm4]
+led: LEDGreen
+programmer: dfu

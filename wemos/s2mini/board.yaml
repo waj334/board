@@ -1,0 +1,5 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Wemos S2 Mini V1.0.0
+vendor: Wemos (Lolin)
+cpus: [esp32s2]
+led: LED

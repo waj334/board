@@ -1,0 +1,6 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Adafruit Trinket M0
+vendor: Adafruit
+cpus: [atsamd21e18a]
+led: LED
+programmer: uf2

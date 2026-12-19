@@ -1,0 +1,6 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Arduino Zero
+vendor: Arduino
+cpus: [atsamd21g18a]
+led: LED
+programmer: bossac

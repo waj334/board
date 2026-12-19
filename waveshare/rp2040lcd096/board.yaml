@@ -1,0 +1,4 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Waveshare RP2040-LCD-0.96
+vendor: Waveshare
+cpus: [rp2040]

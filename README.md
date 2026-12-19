@@ -84,3 +84,17 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
 | --- | --- | --- | --- | --- |
 | Wemos S2 Mini V1.0.0 | [`wemos/s2mini`](wemos/s2mini) | ESP32-S2FH4 / ESP32-S2FN4R2 | `esp32s2` | Xtensa LX7, 4 MB flash (2 MB PSRAM on FN4R2), integrated 2.4 GHz Wi-Fi, blue LED (GPIO15), 0 button (GPIO0), USB CDC console on the native USB OTG port |
+
+## Board Metadata (`board.yaml`)
+
+Each board package has a `board.yaml`, which `sigoc boards` lists and the IDE plugin's New Project wizard uses to set a project up for the board:
+
+```yaml
+name: Raspberry Pi Pico 2        # the board's full name
+vendor: Raspberry Pi
+cpus: [rp2350, rp2350-riscv]     # --cpu targets the board builds for, the usual one first
+led: LED                         # the package's user LED pin, if the board has one
+programmer: uf2                  # optional: the usual programmer, when the target's default doesn't suit
+```
+
+Add one with every new board package.

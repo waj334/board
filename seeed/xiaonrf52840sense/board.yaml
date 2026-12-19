@@ -1,0 +1,5 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Seeed Studio XIAO nRF52840 Sense
+vendor: Seeed Studio
+cpus: [nrf52840]
+led: LEDRed

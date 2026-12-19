@@ -1,0 +1,5 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Raspberry Pi Pico 2
+vendor: Raspberry Pi
+cpus: [rp2350, rp2350-riscv]
+led: LED

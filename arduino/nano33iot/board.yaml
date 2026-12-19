@@ -1,0 +1,6 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Arduino Nano 33 IoT
+vendor: Arduino
+cpus: [atsamd21g18a]
+led: LED
+programmer: bossac

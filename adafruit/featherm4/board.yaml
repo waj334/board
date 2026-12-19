@@ -1,0 +1,6 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Adafruit Feather M4 Express
+vendor: Adafruit
+cpus: [atsamd51j19a]
+led: LED
+programmer: uf2

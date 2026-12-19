@@ -1,0 +1,6 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Seeed Studio XIAO SAMD21
+vendor: Seeed Studio
+cpus: [atsamd21e18a]
+led: LED
+programmer: uf2

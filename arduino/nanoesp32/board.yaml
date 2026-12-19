@@ -1,0 +1,5 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Arduino Nano ESP32
+vendor: Arduino
+cpus: [esp32s3]
+led: LED

@@ -1,0 +1,4 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Raspberry Pi Pico W
+vendor: Raspberry Pi
+cpus: [rp2040]

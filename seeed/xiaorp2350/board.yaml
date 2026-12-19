@@ -1,0 +1,5 @@
+# This board's entry in 'sigoc boards' and the IDE's New Project wizard.
+name: Seeed Studio XIAO RP2350
+vendor: Seeed Studio
+cpus: [rp2350, rp2350-riscv]
+led: LED
