@@ -10,6 +10,7 @@
 // HAL, which keeps the loader small. Erase and program use single-line
 // commands, which need no QE bit, and UnInit leaves the flash memory-mapped
 // in Fast Read (0Bh) so probes can verify by reading the window.
+// Applications map it for quad reads (6Bh) with gigar1wifi.MapFlash.
 package qspiloader
 
 import (

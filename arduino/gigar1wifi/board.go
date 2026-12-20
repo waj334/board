@@ -237,7 +237,8 @@ var (
 
 	// FlashConfig selects the flash on bank 1 in quad mode and gives its size
 	// and pins. Set Enable, Prescaler, CSHighCycles and SampleShift for the
-	// QUADSPI kernel clock on a copy, then pass it to Flash.Configure.
+	// QUADSPI kernel clock on a copy, then pass it to Flash.Configure, or let
+	// MapFlash do all of that and map the flash for quad reads.
 	FlashConfig = qspi.Config{Signaling: qspi.QuadMode, Selection: qspi.Flash0, Size: FlashSizeField, CLK: QSPIClock, BK1_NCS: QSPICS, BK1_IO0: QSPIIO0, BK1_IO1: QSPIIO1, BK1_IO2: QSPIIO2, BK1_IO3: QSPIIO3}
 )
 
@@ -255,7 +256,8 @@ var (
 	// SDRAMConfig gives the SDRAM's pins and geometry on bank 1. On a copy,
 	// enable the bank and set its timing, CAS latency, clock period, load mode
 	// and burst settings and the refresh rate (RT) for the FMC clock, then pass
-	// it to sdram.Configure.
+	// it to sdram.Configure. ConfigureSDRAM does that with the SDRAM's own
+	// timings.
 	SDRAMConfig = sdram.Config{Bank: [2]sdram.BankConfig{{BusWidth: sdram.BusWidth16, RowBits: sdram.RowBits12Bit, ColumnBits: sdram.ColumnBits8Bit, InternalBanks: sdram.BankCount4}}, CLK: SDRAMClock, CKE: SDRAMCKE, CS: SDRAMCS, RAS: SDRAMRAS, CAS: SDRAMCAS, WE: SDRAMWE, ADDR: [13]pin.Pin{SDRAMA0, SDRAMA1, SDRAMA2, SDRAMA3, SDRAMA4, SDRAMA5, SDRAMA6, SDRAMA7, SDRAMA8, SDRAMA9, SDRAMA10, SDRAMA11, SDRAMA12}, DATA: [32]pin.Pin{SDRAMD0, SDRAMD1, SDRAMD2, SDRAMD3, SDRAMD4, SDRAMD5, SDRAMD6, SDRAMD7, SDRAMD8, SDRAMD9, SDRAMD10, SDRAMD11, SDRAMD12, SDRAMD13, SDRAMD14, SDRAMD15}, BA: [2]pin.Pin{SDRAMBA0, SDRAMBA1}, NBL: [4]pin.Pin{SDRAMDQM0, SDRAMDQM1}}
 )
 
@@ -274,9 +276,11 @@ var (
 	DisplayConfig = gigadisplay.Config{ResetPin: DisplayReset, TEPin: DisplayTE, BacklightPin: DisplayBacklight}
 
 	// DisplayTouchConfig wires the touch controller, in the panel's portrait
-	// resolution. Configure the I2C bus first; set OnTouch on a copy, then pass
-	// it to gt911.NewGT911.
-	DisplayTouchConfig = gt911.Config[*i2c.I2C, pin.Pin]{I2C: i2c.I2C4, IRQ: TouchIRQ, Reset: TouchReset, XResolution: gigadisplay.Width, YResolution: gigadisplay.Height, IRQMode: pin.RisingEdge}
+	// resolution, interrupting on INT's falling edge (the trigger the Display
+	// Shield's GT911 ships configured with; the driver writes it to the
+	// controller either way). Configure the I2C bus first; set OnTouch, and
+	// ReleaseTimeout if wanted, on a copy, then pass it to gt911.NewGT911.
+	DisplayTouchConfig = gt911.Config[*i2c.I2C, pin.Pin]{I2C: i2c.I2C4, IRQ: TouchIRQ, Reset: TouchReset, XResolution: gigadisplay.Width, YResolution: gigadisplay.Height, IRQMode: pin.FallingEdge}
 )
 
 // WiFi: Murata 1DX (CYW4343W) on SDIO. Power it with WLRegOn, and BTRegOn
