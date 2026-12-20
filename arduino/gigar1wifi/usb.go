@@ -23,7 +23,7 @@ var USBSerial cdc.Device[*usb.OTG]
 
 // ConfigureUSBSerial starts USBSerial on USB with rxBuf and txBuf as its
 // buffers. Opening the port at 1200 bps resets the board into
-// the DFU bootloader.
+// the bootloader's USB DFU mode (see BootloaderDFUMagic).
 //
 // Only the Cortex-M7 core drives the USB-C port.
 func ConfigureUSBSerial(rxBuf, txBuf []byte) error {
@@ -32,6 +32,7 @@ func ConfigureUSBSerial(rxBuf, txBuf []byte) error {
 		ProductID:    USBProductID,
 		Manufacturer: "SiGo",
 		Product:      "Arduino GIGA R1 WiFi",
+		Magic:        BootloaderDFUMagic,
 		RXBuffer:     rxBuf,
 		TXBuffer:     txBuf,
 	})
