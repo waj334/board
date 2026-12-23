@@ -42,6 +42,12 @@ Board support packages for [SiGo](https://github.com/waj334/sigo). Each package 
 | --- | --- | --- | --- | --- |
 | FANKE FK750M1-VBT6 | [`fanke/fk750m1`](fanke/fk750m1) | STM32H750VBT6 | `stm32h750vb` | Cortex-M7, 128 KB internal flash, 8 MB QSPI flash (execute in place with the `qspi_boot` tag, CMSIS flash loader in `qspiloader`), LED (active low), ST7789V display connector pins, microSD, USB CDC on OTG_FS |
 
+### Inland
+
+| Board | Package | MCU | `--cpu` Target | On-Board Features |
+| --- | --- | --- | --- | --- |
+| Inland ESP32-WROOM USB-C | [`inland/esp32wroom`](inland/esp32wroom) | ESP32-WROOM-32E | `esp32` | Dual Xtensa LX6, 4 MB flash, integrated 2.4 GHz `WiFi` & BLE `Bluetooth` (coex), blue LED (`IO2`), `SwitchBoot` (`IO0`), dual 8-bit `AnalogOut` (`DAC1`/`DAC2`), CP2102 USB-C UART0 console |
+
 ### Pimoroni
 
 | Board | Package | MCU | `--cpu` Target | On-Board Features |
