@@ -1,6 +1,6 @@
 golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b h1:M2rDM6z3Fhozi9O7NWsxAkg/yqS/lQJ6PmkyIV3YP+o=
 golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b/go.mod h1:3//PLf8L/X+8b4vuAfHzxeRUl04Adcb341+IGKfnqS8=
-pkg.si-go.dev/chip v0.0.0-20261226015257-fc3a1401eabd h1:Zfvs0mCOuP8J/M4Yp2kIQVJsWt9yIjw5thQL30UsSwo=
-pkg.si-go.dev/chip v0.0.0-20261226015257-fc3a1401eabd/go.mod h1:n7XNU0mvYv+UHFsYoNMRinFfUmcNR+HSDdXVMBQ9B18=
-pkg.si-go.dev/drivers v0.0.0-20261226015331-d322fbcc1447 h1:Q9pM0w+IehRtiP/NGn48J/VKsXyrvX66E08T2qjNgHs=
-pkg.si-go.dev/drivers v0.0.0-20261226015331-d322fbcc1447/go.mod h1:/7HczAFp3EMh5Fhpf6gww2TtHNiFBXeQikIWyQ1tQS4=
+pkg.si-go.dev/chip v0.0.0-20261227212352-24a4ae6753e0 h1:rGeZ7WX+aHhnurYXbL39T0ZzM0j2jhDALeaRHJLGdkQ=
+pkg.si-go.dev/chip v0.0.0-20261227212352-24a4ae6753e0/go.mod h1:n7XNU0mvYv+UHFsYoNMRinFfUmcNR+HSDdXVMBQ9B18=
+pkg.si-go.dev/drivers v0.0.0-20261227212559-0c41d150d73b h1:MUgPQgts3Qul65Gbmrhcg/NMe2gckh6K9DtK44uevVA=
+pkg.si-go.dev/drivers v0.0.0-20261227212559-0c41d150d73b/go.mod h1:bm2pA46H5jjdj/B2eS/HIiiJ87N/FNOLSlCxTNAPjoM=
